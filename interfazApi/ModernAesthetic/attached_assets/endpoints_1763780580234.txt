@@ -1,0 +1,1892 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Películas",
+    "description": "API RESTful para gestionar usuarios, películas y favoritos",
+    "contact": {
+      "name": "Tu Nombre",
+      "email": "tu.email@example.com"
+    },
+    "license": {
+      "name": "MIT"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/usuarios/": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Listar Usuarios",
+        "description": "Lista todos los usuarios registrados.\n\n- **skip**: Número de registros a omitir (para paginación)\n- **limit**: Número máximo de registros a retornar",
+        "operationId": "listar_usuarios_api_usuarios__get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsuarioRead"
+                  },
+                  "title": "Response Listar Usuarios Api Usuarios  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Crear Usuario",
+        "description": "Crea un nuevo usuario en la plataforma.\n\n- **nombre**: Nombre del usuario\n- **correo**: Correo electrónico único",
+        "operationId": "crear_usuario_api_usuarios__post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/{usuario_id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtener Usuario",
+        "description": "Obtiene un usuario específico por su ID.\n\n- **usuario_id**: ID del usuario",
+        "operationId": "obtener_usuario_api_usuarios__usuario_id__get",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Actualizar Usuario",
+        "description": "Actualiza la información de un usuario existente.\n\n- **usuario_id**: ID del usuario a actualizar\n- **nombre**: Nuevo nombre (opcional)\n- **correo**: Nuevo correo (opcional)",
+        "operationId": "actualizar_usuario_api_usuarios__usuario_id__put",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Eliminar Usuario",
+        "description": "Elimina un usuario de la plataforma.\n\n- **usuario_id**: ID del usuario a eliminar\n\nTambién se eliminarán todos los favoritos asociados al usuario.",
+        "operationId": "eliminar_usuario_api_usuarios__usuario_id__delete",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/{usuario_id}/favoritos": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Listar Favoritos Usuario",
+        "description": "Lista todas las películas favoritas de un usuario.\n\n- **usuario_id**: ID del usuario",
+        "operationId": "listar_favoritos_usuario_api_usuarios__usuario_id__favoritos_get",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeliculaRead"
+                  },
+                  "title": "Response Listar Favoritos Usuario Api Usuarios  Usuario Id  Favoritos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/{usuario_id}/favoritos/{pelicula_id}": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Marcar Favorito",
+        "description": "Marca una película como favorita para un usuario.\n\n- **usuario_id**: ID del usuario\n- **pelicula_id**: ID de la película",
+        "operationId": "marcar_favorito_api_usuarios__usuario_id__favoritos__pelicula_id__post",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          },
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Eliminar Favorito",
+        "description": "Elimina una película de los favoritos de un usuario.\n\n- **usuario_id**: ID del usuario\n- **pelicula_id**: ID de la película",
+        "operationId": "eliminar_favorito_api_usuarios__usuario_id__favoritos__pelicula_id__delete",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          },
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/{usuario_id}/estadisticas": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtener Estadisticas Usuario",
+        "description": "Obtiene estadísticas del usuario (películas favoritas, géneros preferidos, etc.)\n\n- **usuario_id**: ID del usuario",
+        "operationId": "obtener_estadisticas_usuario_api_usuarios__usuario_id__estadisticas_get",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/peliculas/": {
+      "get": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Listar Peliculas",
+        "description": "Lista todas las películas disponibles.\n\n- **skip**: Número de registros a omitir (para paginación)\n- **limit**: Número máximo de registros a retornar",
+        "operationId": "listar_peliculas_api_peliculas__get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeliculaRead"
+                  },
+                  "title": "Response Listar Peliculas Api Peliculas  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Crear Pelicula",
+        "description": "Crea una nueva película en la plataforma.\n\n- **titulo**: Título de la película\n- **director**: Director de la película\n- **genero**: Género cinematográfico\n- **duracion**: Duración en minutos\n- **año**: Año de estreno\n- **clasificacion**: Clasificación por edad (G, PG, PG-13, R, etc.)\n- **sinopsis**: Breve descripción de la trama",
+        "operationId": "crear_pelicula_api_peliculas__post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeliculaCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeliculaRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/peliculas/{pelicula_id}": {
+      "get": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Obtener Pelicula",
+        "description": "Obtiene una película específica por su ID.\n\n- **pelicula_id**: ID de la película",
+        "operationId": "obtener_pelicula_api_peliculas__pelicula_id__get",
+        "parameters": [
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeliculaRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Actualizar Pelicula",
+        "description": "Actualiza la información de una película existente.\n\n- **pelicula_id**: ID de la película a actualizar\n- Los campos son opcionales, solo se actualizan los proporcionados",
+        "operationId": "actualizar_pelicula_api_peliculas__pelicula_id__put",
+        "parameters": [
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeliculaUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeliculaRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Eliminar Pelicula",
+        "description": "Elimina una película de la plataforma.\n\n- **pelicula_id**: ID de la película a eliminar\n\nTambién se eliminarán todos los favoritos asociados a esta película.",
+        "operationId": "eliminar_pelicula_api_peliculas__pelicula_id__delete",
+        "parameters": [
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/peliculas/buscar/": {
+      "get": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Buscar Peliculas",
+        "description": "Busca películas según diferentes criterios.\nTodos los parámetros son opcionales y se pueden combinar.\n\n- **titulo**: Busca películas que contengan este texto en el título\n- **director**: Busca películas que contengan este texto en el director\n- **genero**: Busca películas que contengan este género\n- **año**: Busca películas de un año específico\n- **año_min**: Busca películas desde este año en adelante\n- **año_max**: Busca películas hasta este año",
+        "operationId": "buscar_peliculas_api_peliculas_buscar__get",
+        "parameters": [
+          {
+            "name": "titulo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Buscar por título",
+              "title": "Titulo"
+            },
+            "description": "Buscar por título"
+          },
+          {
+            "name": "director",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Buscar por director",
+              "title": "Director"
+            },
+            "description": "Buscar por director"
+          },
+          {
+            "name": "genero",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Buscar por género",
+              "title": "Genero"
+            },
+            "description": "Buscar por género"
+          },
+          {
+            "name": "año",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Buscar por año exacto",
+              "title": "Año"
+            },
+            "description": "Buscar por año exacto"
+          },
+          {
+            "name": "año_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Año mínimo",
+              "title": "Año Min"
+            },
+            "description": "Año mínimo"
+          },
+          {
+            "name": "año_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Año máximo",
+              "title": "Año Max"
+            },
+            "description": "Año máximo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeliculaRead"
+                  },
+                  "title": "Response Buscar Peliculas Api Peliculas Buscar  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/peliculas/populares/top": {
+      "get": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Peliculas Populares",
+        "description": "Obtiene las películas más populares basado en la cantidad de favoritos.\n\n- **limit**: Número de películas a retornar (máximo 50)",
+        "operationId": "peliculas_populares_api_peliculas_populares_top_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Número de películas a retornar",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Número de películas a retornar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeliculaRead"
+                  },
+                  "title": "Response Peliculas Populares Api Peliculas Populares Top Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/peliculas/clasificacion/{clasificacion}": {
+      "get": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Peliculas Por Clasificacion",
+        "description": "Obtiene películas filtradas por clasificación de edad.\n\n- **clasificacion**: G, PG, PG-13, R, NC-17",
+        "operationId": "peliculas_por_clasificacion_api_peliculas_clasificacion__clasificacion__get",
+        "parameters": [
+          {
+            "name": "clasificacion",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clasificacion"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeliculaRead"
+                  },
+                  "title": "Response Peliculas Por Clasificacion Api Peliculas Clasificacion  Clasificacion  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/peliculas/recientes/nuevas": {
+      "get": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Peliculas Recientes",
+        "description": "Obtiene las películas más recientes basado en fecha de creación.\n\n- **limit**: Número de películas a retornar",
+        "operationId": "peliculas_recientes_api_peliculas_recientes_nuevas_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeliculaRead"
+                  },
+                  "title": "Response Peliculas Recientes Api Peliculas Recientes Nuevas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Listar Favoritos",
+        "description": "Lista todos los favoritos registrados en la plataforma.\n\n- **skip**: Número de registros a omitir (para paginación)\n- **limit**: Número máximo de registros a retornar",
+        "operationId": "listar_favoritos_api_favoritos__get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FavoritoRead"
+                  },
+                  "title": "Response Listar Favoritos Api Favoritos  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Crear Favorito",
+        "description": "Marca una película como favorita para un usuario.\n\n- **id_usuario**: ID del usuario\n- **id_pelicula**: ID de la película",
+        "operationId": "crear_favorito_api_favoritos__post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoritoCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoritoRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/{favorito_id}": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Obtener Favorito",
+        "description": "Obtiene un favorito específico por su ID, incluyendo información del usuario y película.\n\n- **favorito_id**: ID del favorito",
+        "operationId": "obtener_favorito_api_favoritos__favorito_id__get",
+        "parameters": [
+          {
+            "name": "favorito_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Favorito Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoritoWithDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Eliminar Favorito",
+        "description": "Elimina un favorito de la plataforma.\n\n- **favorito_id**: ID del favorito a eliminar",
+        "operationId": "eliminar_favorito_api_favoritos__favorito_id__delete",
+        "parameters": [
+          {
+            "name": "favorito_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Favorito Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/usuario/{usuario_id}": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Favoritos Por Usuario",
+        "description": "Lista todos los favoritos de un usuario específico.\n\n- **usuario_id**: ID del usuario",
+        "operationId": "favoritos_por_usuario_api_favoritos_usuario__usuario_id__get",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FavoritoWithDetails"
+                  },
+                  "title": "Response Favoritos Por Usuario Api Favoritos Usuario  Usuario Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/pelicula/{pelicula_id}": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Favoritos Por Pelicula",
+        "description": "Lista todos los usuarios que marcaron una película como favorita.\n\n- **pelicula_id**: ID de la película",
+        "operationId": "favoritos_por_pelicula_api_favoritos_pelicula__pelicula_id__get",
+        "parameters": [
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FavoritoWithDetails"
+                  },
+                  "title": "Response Favoritos Por Pelicula Api Favoritos Pelicula  Pelicula Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/verificar/{usuario_id}/{pelicula_id}": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Verificar Favorito",
+        "operationId": "verificar_favorito_api_favoritos_verificar__usuario_id___pelicula_id__get",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          },
+          {
+            "name": "pelicula_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pelicula Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/estadisticas/generales": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Estadisticas Favoritos",
+        "description": "Obtiene estadísticas generales sobre los favoritos en la plataforma.\n\nRetorna:\n- Total de favoritos\n- Usuario con más favoritos\n- Película más favorita\n- Género más popular en favoritos",
+        "operationId": "estadisticas_favoritos_api_favoritos_estadisticas_generales_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/usuario/{usuario_id}/todos": {
+      "delete": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Eliminar Todos Favoritos Usuario",
+        "description": "Elimina TODOS los favoritos de un usuario.\n\n- **usuario_id**: ID del usuario\n\n⚠️ Esta acción es irreversible.",
+        "operationId": "eliminar_todos_favoritos_usuario_api_favoritos_usuario__usuario_id__todos_delete",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos/recomendaciones/{usuario_id}": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "summary": "Obtener Recomendaciones",
+        "description": "Obtiene recomendaciones de películas para un usuario basadas en sus favoritos.\n\nLa lógica básica busca películas del mismo género o director que las favoritas del usuario.\n\n- **usuario_id**: ID del usuario\n- **limit**: Número máximo de recomendaciones",
+        "operationId": "obtener_recomendaciones_api_favoritos_recomendaciones__usuario_id__get",
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+
+                  },
+                  "title": "Response Obtener Recomendaciones Api Favoritos Recomendaciones  Usuario Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "Root",
+        "description": "Endpoint raíz de la API.\nRetorna información básica y enlaces a la documentación.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "Health check endpoint para verificar el estado de la API.\nÚtil para sistemas de monitoreo y orquestación.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FavoritoCreate": {
+        "properties": {
+          "id_usuario": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "title": "Id Usuario"
+          },
+          "id_pelicula": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "title": "Id Pelicula"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_usuario",
+          "id_pelicula"
+        ],
+        "title": "FavoritoCreate",
+        "description": "Schema para marcar una película como favorita."
+      },
+      "FavoritoRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "id_usuario": {
+            "type": "integer",
+            "title": "Id Usuario"
+          },
+          "id_pelicula": {
+            "type": "integer",
+            "title": "Id Pelicula"
+          },
+          "fecha_marcado": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Marcado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "id_usuario",
+          "id_pelicula",
+          "fecha_marcado"
+        ],
+        "title": "FavoritoRead",
+        "description": "Schema para retornar información de un favorito."
+      },
+      "FavoritoWithDetails": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "id_usuario": {
+            "type": "integer",
+            "title": "Id Usuario"
+          },
+          "id_pelicula": {
+            "type": "integer",
+            "title": "Id Pelicula"
+          },
+          "fecha_marcado": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Marcado"
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/UsuarioRead"
+          },
+          "pelicula": {
+            "$ref": "#/components/schemas/PeliculaRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "id_usuario",
+          "id_pelicula",
+          "fecha_marcado",
+          "usuario",
+          "pelicula"
+        ],
+        "title": "FavoritoWithDetails",
+        "description": "Schema para retornar un favorito con información del usuario y película."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PeliculaCreate": {
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Titulo"
+          },
+          "director": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Director"
+          },
+          "genero": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Genero"
+          },
+          "duracion": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "title": "Duracion",
+            "description": "Duración en minutos"
+          },
+          "año": {
+            "type": "integer",
+            "maximum": 2100,
+            "minimum": 1888,
+            "title": "Año",
+            "description": "Año de estreno"
+          },
+          "clasificacion": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Clasificacion"
+          },
+          "sinopsis": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sinopsis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "titulo",
+          "director",
+          "genero",
+          "duracion",
+          "año",
+          "clasificacion"
+        ],
+        "title": "PeliculaCreate",
+        "description": "Schema para crear una nueva película.",
+        "example": {
+          "año": 2010,
+          "clasificacion": "PG-13",
+          "director": "Christopher Nolan",
+          "duracion": 148,
+          "genero": "Ciencia Ficción, Acción",
+          "sinopsis": "Un ladrón que roba secretos mediante tecnología de sueños...",
+          "titulo": "Inception"
+        }
+      },
+      "PeliculaRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "director": {
+            "type": "string",
+            "title": "Director"
+          },
+          "genero": {
+            "type": "string",
+            "title": "Genero"
+          },
+          "duracion": {
+            "type": "integer",
+            "title": "Duracion"
+          },
+          "año": {
+            "type": "integer",
+            "title": "Año"
+          },
+          "clasificacion": {
+            "type": "string",
+            "title": "Clasificacion"
+          },
+          "sinopsis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sinopsis"
+          },
+          "fecha_creacion": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Creacion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titulo",
+          "director",
+          "genero",
+          "duracion",
+          "año",
+          "clasificacion",
+          "sinopsis",
+          "fecha_creacion"
+        ],
+        "title": "PeliculaRead",
+        "description": "Schema para retornar información de una película."
+      },
+      "PeliculaUpdate": {
+        "properties": {
+          "titulo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Titulo"
+          },
+          "director": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Director"
+          },
+          "genero": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genero"
+          },
+          "duracion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duracion"
+          },
+          "año": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100,
+                "minimum": 1888
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Año"
+          },
+          "clasificacion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clasificacion"
+          },
+          "sinopsis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sinopsis"
+          }
+        },
+        "type": "object",
+        "title": "PeliculaUpdate",
+        "description": "Schema para actualizar una película existente.\nTodos los campos son opcionales."
+      },
+      "UsuarioCreate": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Nombre",
+            "description": "Nombre del usuario"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "title": "Correo",
+            "description": "Correo electrónico único"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "correo"
+        ],
+        "title": "UsuarioCreate",
+        "description": "Schema para crear un nuevo usuario.\nNo incluye id ni fecha_registro (se generan automáticamente).",
+        "example": {
+          "correo": "juan.perez@email.com",
+          "nombre": "Juan Pérez"
+        }
+      },
+      "UsuarioRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "correo": {
+            "type": "string",
+            "title": "Correo"
+          },
+          "fecha_registro": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Registro"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nombre",
+          "correo",
+          "fecha_registro"
+        ],
+        "title": "UsuarioRead",
+        "description": "Schema para retornar información de un usuario.\nIncluye todos los campos del modelo."
+      },
+      "UsuarioUpdate": {
+        "properties": {
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "correo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "email"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correo"
+          }
+        },
+        "type": "object",
+        "title": "UsuarioUpdate",
+        "description": "Schema para actualizar un usuario existente.\nTodos los campos son opcionales."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
